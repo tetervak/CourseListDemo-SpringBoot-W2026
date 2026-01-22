@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>List by Codes</title>
+    <link th:href="@{/css/main.css}" href="../static/css/main.css" rel="stylesheet" type="text/css"/>
+    <link th:href="@{/css/footer.css}" href="../static/css/footer.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<main>
+    <h1>Courses</h1>
+    <h2>List by Codes and Pages</h2>
+    <p><a href= th:href="@{/index}">Index</a></p>
+    <p>
+    <span th:each="letters: ${codeLetters}">
+      <a th:unless="${letters == selectedLetters}"
+         th:href="@{/list-by-codes-and-pages/{letters}(letters=${letters})}" th:text="${letters}">PROG</a>
+      <span class="selected" th:if="${letters == selectedLetters}" th:text="${letters}">SYST</span>&nbsp;
+    </span>
+    </p>
+    <p class="page_bar" th:if="${page.totalPages > 1}">
+        <span th:if="${page.number > 0}">
+            <a th:href="@{/list-by-codes-and-pages/{letters}(letters=${letters}, p=0)}">First</a>&nbsp;|&nbsp;
+            <a th:href="@{/list-by-codes-and-pages/{letters}(letters=${letters}, p=${page.number - 1})}">Previous</a>&nbsp;|&nbsp;
+        </span>
+        <span th:unless="${page.number > 0}">
+            <span class="disabled">First</span>&nbsp;|&nbsp;
+            <span class="disabled">Previous</span>&nbsp;|&nbsp;
+        </span>
+        Page <span class="page" th:text="${page.number + 1}">1</span>&nbsp;of&nbsp;<span th:text="${page.totalPages}">10</span>
+        <span th:if="${page.number < page.totalPages - 1}">
+            &nbsp;|&nbsp;<a th:href="@{/list-by-codes-and-pages/{letters}(letters=${letters},p=${page.number + 1})}">Next</a>
+            &nbsp;|&nbsp;<a th:href="@{/list-by-codes-and-pages/{letters}(letters=${letters},p=${page.totalPages - 1})}">Last</a>
+        </span>
+        <span th:unless="${page.number < page.totalPages - 1}">
+            &nbsp;|&nbsp;<span class="disabled">Next</span>
+            &nbsp;|&nbsp;<span class="disabled">Last</span>
+        </span>
+    </p>
+    <table>
+        <tr>
+            <th>Count</th>
+            <th>Code</th>
+            <th>Course Name</th>
+        </tr>
+        <tr th:each="course, i: ${page.content}">
+            <td th:text="${i.count + 10*page.number}">1</td>
+            <td th:text="${course.code}">PROG32758</td>
+            <td th:text="${course.name}">Java Enterprise Development</td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>

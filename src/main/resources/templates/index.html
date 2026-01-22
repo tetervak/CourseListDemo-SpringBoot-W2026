@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>List All</title>
+  <link th:href="@{/css/main.css}" href="../static/css/main.css" rel="stylesheet" type="text/css"/>
+  <link th:href="@{/css/footer.css}" href="../static/css/footer.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<main>
+  <h1>Courses</h1>
+  <h2>Index</h2>
+  <p>
+    <a th:href="@{/list-all}">
+      List All
+    </a>
+  </p>
+  <p>
+    <a th:href="@{/list-by-codes}">
+      List by Codes
+    </a>
+  </p>
+  <p>
+    <a th:href="@{/list-by-pages}">
+      List by Pages
+    </a>
+  </p>
+  <p>
+    <a th:href="@{/list-by-codes-and-pages}">
+      List by Codes and Pages
+    </a>
+  </p>
+  <p>
+    <a th:href="@{/list-all-sorted}">
+      List All Sorted
+    </a>
+  </p>
+  <p>
+    <a th:href="@{/list-sorted-by-pages}">
+      List Sorted by Pages
+    </a>
+  </p>
+</main>
+</body>
+</html>

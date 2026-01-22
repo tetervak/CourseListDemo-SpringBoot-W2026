@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>List All Sorted</title>
+    <link th:href="@{/css/main.css}" href="../static/css/main.css" rel="stylesheet" type="text/css"/>
+    <link th:href="@{/css/footer.css}" href="../static/css/footer.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<main>
+    <h1>Courses</h1>
+    <h2>List All Sorted</h2>
+    <p><a th:href="@{/index}">Index</a></p>
+    <p>
+        <label>Sort: </label>
+        <span th:if="${direction == 'ASC'}">
+            <span class="selected">ASC</span>&nbsp;|&nbsp;
+            <a href="list-all-courses-sorted.html" th:href="@{/list-all-sorted(d='DESC')}">DESC</a>
+        </span>
+        <span th:unless="${direction == 'ASC'}">
+            <a href="list-all-courses-sorted.html" th:href="@{/list-all-sorted(d='ASC')}">ASC</a>&nbsp;|&nbsp;
+            <span class="selected">DESC</span>
+        </span>
+    </p>
+    <table>
+        <tr>
+            <th>Count</th>
+            <th>Code</th>
+            <th>Course Name</th>
+        </tr>
+        <tr th:each="course, i: ${courses}">
+            <td th:text="${i.count}">1</td>
+            <td th:text="${course.code}">PROG32758</td>
+            <td th:text="${course.name}">Java Enterprise Development</td>
+        </tr>
+    </table>
+</main>
+</body>
+</html>
+
